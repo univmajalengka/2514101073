@@ -1,0 +1,153 @@
+    DOKUMENTASI DETEKSI DAN PERBAIKAN ERROR
+    TUGAS MATERI MENULIS KODE DENGAN PRINSIP GUIDELINES DAN BEST PRACTICES
+    MENANGANI ERROR DI APLIKASI
+    ====================================================================
+
+    Nama Mahasiswa : Shohibu Darojat N.M
+    NPM            : 2514101073
+    Mata Kuliah    : Pengembangan Aplikasi Berbasis Web
+    Program Studi  : Informatika Semester 3
+
+    ====================================================================
+
+    1. ERROR SYNTAX (VARIABLE DEFINITION)
+    --------------------------------------------------------------------
+    File          : proses-pendaftaran-2.php
+    Baris (Est.)  : 11 (berdasarkan susunan kode pada PDF)
+    Kode Awal     : sekolah = $_POST['sekolah_asal'];
+    Pesan Error   : Parse error: syntax error, unexpected token "="
+    Jenis Error   : Syntax Error
+    Penyebab      : Variabel sekolah ditulis tanpa tanda dolar ($) di
+                    bagian depannya.
+    Perbaikan     : Tambahkan tanda dolar ($) sebelum nama variabel.
+    Kode Baru     : $sekolah = $_POST['sekolah_asal'];
+
+    Penjelasan:
+    Dalam PHP, setiap variabel wajib diawali tanda dolar ($). Jika
+    tidak, PHP tidak dapat membaca penulisan tersebut sebagai variabel
+    dan proses program dapat berhenti karena kesalahan sintaks.
+
+
+    2. POTENSI ERROR REDIRECT (HALAMAN TUJUAN)
+    --------------------------------------------------------------------
+    File          : proses-pendaftaran-2.php
+    Baris (Est.)  : Bagian header() setelah query berhasil atau gagal
+    Kode Awal     : header('Location: index.php?status=sukses');
+                    header('Location: index.php?status=gagal');
+    Pesan Error   : 404 Not Found, jika file index.php tidak tersedia.
+    Jenis Error   : Kesalahan tujuan redirect / file tidak ditemukan
+    Penyebab      : Program diarahkan ke index.php. Pada daftar file
+                    tugas, file index.php tidak disertakan.
+    Perbaikan     : Buat file index.php atau arahkan ke halaman yang
+                    memang tersedia. Bisa juga tampilkan pesan berhasil
+                    atau gagal secara langsung.
+    Kode Baru     : Tujuan redirect disesuaikan dengan file yang ada.
+
+    Penjelasan:
+    Ini bukan kesalahan sintaks PHP. Masalah hanya muncul setelah
+    redirect dilakukan apabila halaman tujuan tidak ditemukan.
+
+
+    3. KESALAHAN / KETIDAKLENGKAPAN DEKLARASI HTML
+    --------------------------------------------------------------------
+    File          : Form-daftar.php
+    Baris (Est.)  : 1
+    Kode Awal     : <DOCTYPE >
+    Jenis Error   : Penulisan deklarasi HTML tidak tepat
+    Penyebab      : Deklarasi DOCTYPE tidak ditulis sesuai format HTML5.
+    Perbaikan     : Gunakan deklarasi HTML5 yang benar.
+    Kode Baru     : <!DOCTYPE html>
+
+    Penjelasan:
+    DOCTYPE memberi informasi kepada browser bahwa dokumen menggunakan
+    HTML5. Penulisan yang benar membantu browser menampilkan halaman
+    dengan mode standar.
+
+
+    4. POTENSI ERROR KONEKSI DATABASE
+    --------------------------------------------------------------------
+    File          : koneksi.php
+    Baris (Est.)  : 4
+    Kode Awal     : $password = "12345";
+    Pesan Error   : Gagal terhubung dengan database, jika password salah.
+    Jenis Error   : Database Connection Error
+    Penyebab      : Password pada kode tidak sama dengan password akun
+                    MySQL yang digunakan di komputer.
+    Perbaikan     : Sesuaikan password dengan konfigurasi MySQL.
+    Kode Baru     : $password = "";
+                    (Digunakan jika MySQL lokal tidak memakai password.)
+
+    Penjelasan:
+    Password "12345" tidak selalu salah. Nilainya harus disesuaikan
+    dengan konfigurasi MySQL pada komputer yang menjalankan program.
+
+
+    5. POTENSI ERROR NAMA FILE KONEKSI
+    --------------------------------------------------------------------
+    File          : proses-pendaftaran-2.php
+    Kode Awal     : include("koneksi.php");
+    Kondisi       : Nama file pada daftar tugas tertulis Koneksi.php.
+    Potensi Error : Failed opening 'koneksi.php' for inclusion, jika
+                    sistem operasi membedakan huruf besar dan kecil serta
+                    nama file sebenarnya adalah Koneksi.php.
+    Jenis Error   : File Include Error
+    Penyebab      : Perbedaan huruf besar dan kecil pada nama file.
+    Perbaikan     : Samakan nama file dan nama pada perintah include.
+    Kode Baru     : include("koneksi.php");
+                    (Jika nama file disimpan sebagai koneksi.php.)
+
+    Penjelasan:
+    Pada sebagian sistem operasi, Koneksi.php dan koneksi.php dianggap
+    sebagai dua nama file yang berbeda. Pastikan penamaannya sama persis.
+
+
+    6. PEMERIKSAAN QUERY SQL
+    --------------------------------------------------------------------
+    File          : proses-pendaftaran-2.php
+    Kode Awal     : INSERT INTO calon_siswa (...) VALUE (...)
+    Catatan       : MySQL menerima VALUE tunggal pada perintah INSERT.
+    Saran         : Penulisan VALUES lebih umum digunakan.
+    Kode Baru     : INSERT INTO calon_siswa (...)
+                    VALUES (...);
+
+    Penjelasan:
+    VALUE tunggal bukan kesalahan sintaks yang pasti pada MySQL.
+    Penggunaan VALUES disarankan sebagai bentuk penulisan yang umum.
+
+
+    7. PEMERIKSAAN FILE calon_siswa.sql
+    --------------------------------------------------------------------
+    File          : calon_siswa.sql
+    Hasil         : Struktur CREATE TABLE pada PDF terlihat benar.
+    Kesimpulan    : Tidak ditemukan kesalahan sintaks yang jelas pada
+                    definisi tabel calon_siswa.
+    Saran         : Dapat menggunakan ENGINE=InnoDB dan
+                    DEFAULT CHARSET=utf8mb4 untuk dukungan karakter
+                    yang lebih luas.
+
+
+    ====================================================================
+    KESIMPULAN
+    ====================================================================
+
+    Berdasarkan pemeriksaan kode pada PDF, kesalahan sintaks yang paling
+    jelas adalah penulisan variabel sekolah tanpa tanda dolar ($).
+    Deklarasi DOCTYPE pada Form-daftar.php juga perlu diperbaiki.
+
+    Selain itu, terdapat beberapa kondisi yang berpotensi menimbulkan
+    masalah saat program dijalankan, yaitu file index.php yang belum
+    tersedia, password MySQL yang tidak sesuai, dan perbedaan huruf
+    besar-kecil pada nama file koneksi.
+
+    Penulisan VALUE pada query INSERT bukan kesalahan sintaks MySQL
+    yang pasti, tetapi VALUES lebih umum digunakan. Struktur tabel
+    calon_siswa.sql juga tidak menunjukkan kesalahan sintaks yang jelas.
+
+    CATATAN:
+    Nomor baris bersifat perkiraan karena format dan spasi kode pada PDF
+    dapat berbeda dengan file yang diketik di editor. Pesan error aktual
+    dapat berbeda tergantung versi PHP, MySQL, sistem operasi, dan
+    konfigurasi server. Pemeriksaan ini berdasarkan kode pada PDF dan
+    bukan hasil eksekusi langsung di komputer.
+
+    ====================================================================
